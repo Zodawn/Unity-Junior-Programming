@@ -5,6 +5,8 @@ public class Enemy : MonoBehaviour
     public float speed;
     private Rigidbody enemyRb;
     private GameObject player;
+   
+
     void Start()
     {
         enemyRb = GetComponent<Rigidbody>();
@@ -14,6 +16,9 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        enemyRb.AddForce((player.transform.position - transform.position).normalized * speed);
+        Vector3 lookDiraction = (player.transform.position - transform.position).normalized;
+
+
+        enemyRb.AddForce(lookDiraction * speed);
     }
 }
