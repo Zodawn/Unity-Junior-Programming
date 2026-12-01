@@ -3,17 +3,21 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     private InputSystem_Actions controls;
-    public float rotationSpeed = 150f;
+    public float playerSpeed = 150f;
+    private Rigidbody playerRb;
+   
+    
     void Awake()
     {
         controls = new InputSystem_Actions();
+        playerRb = GetComponent<Rigidbody>();
     }
 
 
     private void OnEnable()
     {
         controls.Player.Enable();
-        Debug.Log(controls.Player.Move);
+        
 
     }
 
@@ -21,8 +25,7 @@ public class PlayerController : MonoBehaviour
     {
         // Read the Move action(which is a Vector2)
         Vector2 moveInput = controls.Player.Move.ReadValue<Vector2>();
-        float horizontalInput = moveInput.x; //Right/left (A/D or arrow keys)
-        transform.Rotate(Vector3.up, horizontalInput * rotationSpeed *
-            Time.deltaTime);
+        float forwardInput = moveInput.y; 
+        playerRb.AddForce(Vector3.forward * forwardInput * playerSpeed * Time.deltaTime);
     }
 }
