@@ -5,6 +5,7 @@ public class Enemy : MonoBehaviour
     public float speed;
     private Rigidbody enemyRb;
     private GameObject player;
+    public GameObject enemyPrefab;
    
 
     void Start()
